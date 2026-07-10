@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LocationsRouteImport } from './routes/locations'
+import { Route as InfrastructureRouteImport } from './routes/infrastructure'
 import { Route as HostingRouteImport } from './routes/hosting'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -22,6 +23,11 @@ const PricingRoute = PricingRouteImport.update({
 const LocationsRoute = LocationsRouteImport.update({
   id: '/locations',
   path: '/locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InfrastructureRoute = InfrastructureRouteImport.update({
+  id: '/infrastructure',
+  path: '/infrastructure',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HostingRoute = HostingRouteImport.update({
@@ -38,12 +44,14 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/hosting': typeof HostingRoute
+  '/infrastructure': typeof InfrastructureRoute
   '/locations': typeof LocationsRoute
   '/pricing': typeof PricingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/hosting': typeof HostingRoute
+  '/infrastructure': typeof InfrastructureRoute
   '/locations': typeof LocationsRoute
   '/pricing': typeof PricingRoute
 }
@@ -51,20 +59,28 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/hosting': typeof HostingRoute
+  '/infrastructure': typeof InfrastructureRoute
   '/locations': typeof LocationsRoute
   '/pricing': typeof PricingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/hosting' | '/locations' | '/pricing'
+  fullPaths: '/' | '/hosting' | '/infrastructure' | '/locations' | '/pricing'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/hosting' | '/locations' | '/pricing'
-  id: '__root__' | '/' | '/hosting' | '/locations' | '/pricing'
+  to: '/' | '/hosting' | '/infrastructure' | '/locations' | '/pricing'
+  id:
+    | '__root__'
+    | '/'
+    | '/hosting'
+    | '/infrastructure'
+    | '/locations'
+    | '/pricing'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HostingRoute: typeof HostingRoute
+  InfrastructureRoute: typeof InfrastructureRoute
   LocationsRoute: typeof LocationsRoute
   PricingRoute: typeof PricingRoute
 }
@@ -83,6 +99,13 @@ declare module '@tanstack/react-router' {
       path: '/locations'
       fullPath: '/locations'
       preLoaderRoute: typeof LocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/infrastructure': {
+      id: '/infrastructure'
+      path: '/infrastructure'
+      fullPath: '/infrastructure'
+      preLoaderRoute: typeof InfrastructureRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hosting': {
@@ -105,6 +128,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HostingRoute: HostingRoute,
+  InfrastructureRoute: InfrastructureRoute,
   LocationsRoute: LocationsRoute,
   PricingRoute: PricingRoute,
 }
