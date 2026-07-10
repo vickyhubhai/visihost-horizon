@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as LocationsRouteImport } from './routes/locations'
 import { Route as HostingRouteImport } from './routes/hosting'
 import { Route as IndexRouteImport } from './routes/index'
 
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsRoute = LocationsRouteImport.update({
+  id: '/locations',
+  path: '/locations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HostingRoute = HostingRouteImport.update({
@@ -32,30 +38,34 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/hosting': typeof HostingRoute
+  '/locations': typeof LocationsRoute
   '/pricing': typeof PricingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/hosting': typeof HostingRoute
+  '/locations': typeof LocationsRoute
   '/pricing': typeof PricingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/hosting': typeof HostingRoute
+  '/locations': typeof LocationsRoute
   '/pricing': typeof PricingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/hosting' | '/pricing'
+  fullPaths: '/' | '/hosting' | '/locations' | '/pricing'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/hosting' | '/pricing'
-  id: '__root__' | '/' | '/hosting' | '/pricing'
+  to: '/' | '/hosting' | '/locations' | '/pricing'
+  id: '__root__' | '/' | '/hosting' | '/locations' | '/pricing'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HostingRoute: typeof HostingRoute
+  LocationsRoute: typeof LocationsRoute
   PricingRoute: typeof PricingRoute
 }
 
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations': {
+      id: '/locations'
+      path: '/locations'
+      fullPath: '/locations'
+      preLoaderRoute: typeof LocationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hosting': {
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HostingRoute: HostingRoute,
+  LocationsRoute: LocationsRoute,
   PricingRoute: PricingRoute,
 }
 export const routeTree = rootRouteImport
