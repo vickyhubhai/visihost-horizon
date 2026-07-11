@@ -19,13 +19,14 @@ export function Globe({ size = 380 }: { size?: number }) {
   ];
 
   return (
-    <div className="relative" style={{ width: size, height: size }}>
+    <div className="relative w-full max-w-full aspect-square" style={{ maxWidth: size }}>
       <div className="absolute inset-0 rounded-full blur-3xl opacity-70" style={{ background: "var(--grad-brand-soft)" }} />
       <motion.svg
         viewBox={`0 0 ${size} ${size}`}
-        width={size}
-        height={size}
-        className="relative"
+        width="100%"
+        height="100%"
+        preserveAspectRatio="xMidYMid meet"
+        className="relative block max-w-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
       >
