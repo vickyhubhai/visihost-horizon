@@ -28,14 +28,14 @@ export function Hero() {
       <div className="absolute inset-0 grid-bg opacity-40" />
 
       {/* Floating particles */}
-      <div className="absolute inset-0 pointer-events-none">
-        {Array.from({ length: 30 }).map((_, i) => (
+      <div className="absolute inset-0 pointer-events-none hidden md:block">
+        {Array.from({ length: 12 }).map((_, i) => (
           <motion.span
             key={i}
-            className="absolute w-1 h-1 rounded-full bg-white/40"
+            className="absolute w-1 h-1 rounded-full bg-white/40 will-change-transform"
             style={{ left: `${(i * 53) % 100}%`, top: `${(i * 29) % 100}%` }}
             animate={{ y: [0, -30, 0], opacity: [0.2, 0.8, 0.2] }}
-            transition={{ duration: 6 + (i % 4), repeat: Infinity, delay: i * 0.1 }}
+            transition={{ duration: 6 + (i % 4), repeat: Infinity, delay: i * 0.2 }}
           />
         ))}
       </div>
