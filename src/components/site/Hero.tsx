@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue, useTransform } from "framer-motion";
 import { ArrowRight, Cpu, Server, Zap, Shield, Globe as GlobeIcon, Terminal } from "lucide-react";
 import { useEffect } from "react";
 

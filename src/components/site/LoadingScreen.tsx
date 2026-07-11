@@ -17,7 +17,7 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 2200;
+    const duration = 1400;
     let raf = 0;
     const tick = (t: number) => {
       const p = Math.min(1, (t - start) / duration);
@@ -25,7 +25,7 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
       setMsgIdx(Math.min(messages.length - 1, Math.floor(p * messages.length)));
       if (p < 1) raf = requestAnimationFrame(tick);
       else {
-        controls.start({ opacity: 0, transition: { duration: 0.55, ease: [0.2, 0.7, 0.2, 1] } }).then(onDone);
+        controls.start({ opacity: 0, transition: { duration: 0.4, ease: [0.2, 0.7, 0.2, 1] } }).then(onDone);
       }
     };
     raf = requestAnimationFrame(tick);
@@ -40,17 +40,17 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
       <div className="aurora-bg animate-aurora" />
       <div className="absolute inset-0 grid-bg opacity-30" />
       {/* Particles */}
-      <div className="absolute inset-0">
-        {Array.from({ length: 40 }).map((_, i) => (
+      <div className="absolute inset-0 pointer-events-none">
+        {Array.from({ length: 14 }).map((_, i) => (
           <motion.span
             key={i}
-            className="absolute w-1 h-1 rounded-full bg-white/60"
+            className="absolute w-1 h-1 rounded-full bg-white/60 will-change-transform"
             style={{
               left: `${(i * 37) % 100}%`,
               top: `${(i * 71) % 100}%`,
             }}
             animate={{ opacity: [0.1, 1, 0.1], scale: [1, 1.6, 1] }}
-            transition={{ duration: 2 + (i % 5) * 0.3, repeat: Infinity, delay: i * 0.05 }}
+            transition={{ duration: 2 + (i % 5) * 0.3, repeat: Infinity, delay: i * 0.1 }}
           />
         ))}
       </div>
