@@ -1,7 +1,6 @@
-import { motion, useMotionValue, useTransform } from "framer-motion";
-import { ArrowRight, Cpu, Server, Zap, Shield, Globe as GlobeIcon } from "lucide-react";
+import { motion, useMotionValue, useTransform, useReducedMotion } from "framer-motion";
+import { ArrowRight, Cpu, Server, Zap, Shield, Globe as GlobeIcon, Terminal } from "lucide-react";
 import { useEffect } from "react";
-import { Globe } from "./Globe";
 
 export function Hero() {
   const mx = useMotionValue(0);
@@ -106,24 +105,31 @@ export function Hero() {
           </div>
 
           {/* Right visual */}
-          <div className="lg:col-span-5 relative min-h-[420px]">
-            <motion.div style={{ x: tx, y: ty }} className="relative mx-auto grid place-items-center">
-              <Globe size={420} />
-            </motion.div>
-
-            {/* Floating glass dashboard */}
+          <div className="lg:col-span-5 relative min-h-[380px] hidden lg:block">
             <motion.div
-              style={{ x: tx2, y: ty2 }}
-              initial={{ opacity: 0, y: 30 }}
+              style={{ x: tx, y: ty }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.9 }}
-              className="glass-strong absolute -bottom-6 -left-6 md:left-0 w-[280px] p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
+              transition={{ delay: 0.4, duration: 0.9 }}
+              className="glass-strong relative mx-auto w-full max-w-[420px] p-5"
             >
-              <div className="flex items-center justify-between text-xs">
-                <span className="flex items-center gap-2 text-muted-foreground"><Server className="w-3.5 h-3.5" /> visi-node-01</span>
-                <span className="text-emerald-400 font-mono">online</span>
+              <div className="flex items-center gap-2 text-xs text-muted-foreground border-b border-white/10 pb-3">
+                <Terminal className="w-3.5 h-3.5" />
+                <span className="font-mono">visihost — deploy</span>
+                <span className="ml-auto flex gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-red-400/60" />
+                  <span className="w-2 h-2 rounded-full bg-yellow-400/60" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-400/60" />
+                </span>
               </div>
-              <div className="mt-3 grid grid-cols-3 gap-2">
+              <pre className="mt-4 font-mono text-[11.5px] leading-relaxed text-muted-foreground whitespace-pre-wrap">
+<span className="text-brand">$</span> visi deploy discord-bot
+<span className="text-emerald-400">✓</span> Building container … 4.1s
+<span className="text-emerald-400">✓</span> Pushing to bom1 · sin1 · fra1
+<span className="text-emerald-400">✓</span> Health checks passed
+<span className="text-emerald-400">✓</span> Live at bot.visi.app · 14ms
+              </pre>
+              <div className="mt-4 grid grid-cols-3 gap-2">
                 {[
                   { i: <Cpu className="w-3.5 h-3.5" />, l: "CPU", v: "22%" },
                   { i: <Zap className="w-3.5 h-3.5" />, l: "I/O", v: "1.2G" },
@@ -139,15 +145,26 @@ export function Hero() {
             </motion.div>
 
             <motion.div
-              style={{ x: tx, y: ty }}
+              style={{ x: tx2, y: ty2 }}
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
-              className="glass absolute -top-2 right-0 md:-right-4 px-3 py-2 text-xs flex items-center gap-2"
+              className="glass absolute -top-3 -right-3 px-3 py-2 text-xs flex items-center gap-2"
             >
               <GlobeIcon className="w-3.5 h-3.5 text-brand" />
               <span className="text-muted-foreground">Anycast</span>
               <span className="font-mono text-foreground">14ms</span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9 }}
+              className="glass absolute -bottom-4 -left-4 px-3 py-2 text-xs flex items-center gap-2"
+            >
+              <Server className="w-3.5 h-3.5 text-brand" />
+              <span className="text-muted-foreground">9 regions</span>
+              <span className="font-mono text-emerald-400">online</span>
             </motion.div>
           </div>
         </div>
