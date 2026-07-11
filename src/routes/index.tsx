@@ -76,19 +76,16 @@ function Home() {
       </Section>
 
       <Section eyebrow="Global network" title="Deploy closer to your users" subtitle="Nine strategically placed regions with private backbone links for consistent <30ms latency.">
-        <div className="grid lg:grid-cols-2 gap-10 items-center">
-          <div className="mx-auto"><Globe size={420} /></div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {locations.map((l) => (
-              <div key={l.code} className="glass px-4 py-3 flex items-center gap-3">
-                <span className="grid place-items-center w-8 h-8 rounded-lg text-xs font-mono font-semibold" style={{ background: "var(--grad-brand-soft)" }}>{l.code}</span>
-                <div>
-                  <div className="text-sm font-semibold">{l.city}</div>
-                  <div className="text-[11px] text-muted-foreground">{l.country}</div>
-                </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3 max-w-4xl mx-auto">
+          {locations.map((l) => (
+            <div key={l.code} className="glass px-4 py-3 flex items-center gap-3">
+              <span className="grid place-items-center w-9 h-9 rounded-lg text-xs font-mono font-semibold shrink-0" style={{ background: "var(--grad-brand-soft)" }}>{l.code}</span>
+              <div className="min-w-0">
+                <div className="text-sm font-semibold truncate">{l.city}</div>
+                <div className="text-[11px] text-muted-foreground truncate">{l.country}</div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </Section>
 
