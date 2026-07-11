@@ -5,7 +5,6 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { products, faqs, locations } from "@/data/site";
 import { motion } from "framer-motion";
 import { ArrowRight, Cpu, Shield, Zap, HardDrive, Globe2, Clock, Sparkles, LifeBuoy } from "lucide-react";
-import { Globe } from "@/components/site/Globe";
 
 export const Route = createFileRoute("/")({
   head: () => ({
