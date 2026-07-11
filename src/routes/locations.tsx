@@ -20,7 +20,9 @@ function LocationsPage() {
   return (
     <Section eyebrow="Network" title="9 regions. One anycast edge." subtitle="Route users to their nearest datacenter automatically with our private 10 Gbps backbone.">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
-        <div className="mx-auto"><Globe size={460} /></div>
+        <div className="mx-auto w-full max-w-[420px] px-4">
+          <Globe size={460} />
+        </div>
         <div className="grid sm:grid-cols-2 gap-3">
           {locations.map((l, i) => (
             <Reveal key={l.code} delay={i * 0.04}>
